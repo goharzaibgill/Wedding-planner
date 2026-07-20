@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Checklist — Shaadi Budget Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Shaadi <span>Budget</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html">Budget Planner</a></li>
+        <li><a href="checklist.html" class="active">Checklist</a></li>
+        <li><a href="vendors.html">Vendors</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Shaadi Ka Complete Checklist</h2>
+        <div class="gold-line"></div>
+        <p>12-month countdown — har kaam time par ho jayega</p>
+      </div>
+
+      <div class="checklist-progress" id="progressBar">
+        <div class="progress-text">
+          <h3>Overall Progress</h3>
+          <span class="percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-outer" style="height:14px;">
+          <div class="progress-bar-inner" id="progressInner" style="width:0%"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:var(--text-light);">
+          <span id="completedCount">0 completed</span>
+          <span id="totalCount">0 total tasks</span>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-bottom:25px;">
+        <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset all checklist items?')){localStorage.removeItem('shaadi_checklist');location.reload();}">
+          <svg width="16" height="16" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-right:4px;"><use href="#ic-reset"/></svg>
+          Reset Checklist
+        </button>
+      </div>
+
+      <div class="checklist-timeline" id="checklistTimeline"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <h3>Shaadi Budget Planner</h3>
+    <p>Developer: Gohar Zaib Gill | Version 1.0 | July 2026</p>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    let checklistState = {};
+
+    function loadChecklist() {
+      const saved = localStorage.getItem('shaadi_checklist');
+      if (saved) {
+        try { checklistState = JSON.parse(saved); } catch(e) { checklistState = {}; }
+      }
+    }
+
+    function saveChecklist() {
+      localStorage.setItem('shaadi_checklist', JSON.stringify(checklistState));
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistTimeline');
+      container.innerHTML = CHECKLIST_DATA.map((group, gi) => {
+        return `
+          <div class="checklist-group">
+            <div class="timeline-dot" style="background:${group.tasks.every((_, ti) => checklistState[gi + '_' + ti]) ? 'var(--success)' : 'var(--primary)'}"></div>
+            <h3><span style="margin-right:8px;">${icon(group.icon, 22)}</span> ${group.title}</h3>
+            ${group.tasks.map((task, ti) => {
+              const key = gi + '_' + ti;
+              const checked = checklistState[key] || false;
+              return `
+                <div class="checklist-item" onclick="toggleTask('${key}')">
+                  <input type="checkbox" id="task_${key}" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${key}')">
+                  <label for="task_${key}">${task}</label>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+      updateProgress();
+    }
+
+    function toggleTask(key) {
+      checklistState[key] = !checklistState[key];
+      saveChecklist();
+      renderChecklist();
+    }
+
+    function updateProgress() {
+      let total = 0, completed = 0;
+      CHECKLIST_DATA.forEach((group, gi) => {
+        group.tasks.forEach((_, ti) => {
+          total++;
+          if (checklistState[gi + '_' + ti]) completed++;
+        });
+      });
+      const pct = total > 0 ? Math.round(completed / total * 100) : 0;
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressInner').style.width = pct + '%';
+      document.getElementById('completedCount').textContent = completed + ' completed';
+      document.getElementById('totalCount').textContent = total + ' total tasks';
+    }
+
+    loadChecklist();
+    renderChecklist();
+  </script>
+
+</body>
+</html>

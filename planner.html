@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Planner — Shaadi Budget Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">Shaadi <span>Budget</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planner.html" class="active">Budget Planner</a></li>
+        <li><a href="checklist.html">Checklist</a></li>
+        <li><a href="vendors.html">Vendors</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Wedding Budget Planner</h2>
+        <div class="gold-line"></div>
+        <p>Step by step — plan your perfect wedding budget</p>
+      </div>
+
+      <div class="steps-container">
+        <div class="step-indicator active" data-step="1">
+          <span class="step-num">1</span> Basic Info
+        </div>
+        <div class="step-indicator" data-step="2">
+          <span class="step-num">2</span> Budget Split
+        </div>
+        <div class="step-indicator" data-step="3">
+          <span class="step-num">3</span> Detailed Budget
+        </div>
+        <div class="step-indicator" data-step="4">
+          <span class="step-num">4</span> Tracker & Summary
+        </div>
+      </div>
+
+      <!-- STEP 1: Basic Info -->
+      <div class="step-content active" id="step1">
+        <div class="card" style="max-width:700px; margin:0 auto;">
+          <h3 style="margin-bottom:20px;">Basic Wedding Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" class="form-control" id="userName" placeholder="e.g. Ahmed Khan">
+            </div>
+            <div class="form-group">
+              <label>Side</label>
+              <select class="form-control" id="userSide">
+                <option value="bride">Dulhan Side (Bride)</option>
+                <option value="groom">Dulha Side (Groom)</option>
+                <option value="both">Dono Sides</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <select class="form-control" id="userCity">
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Multan">Multan</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Wedding Date</label>
+              <input type="date" class="form-control" id="weddingDate">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Budget (PKR)</label>
+              <input type="number" class="form-control" id="totalBudget" placeholder="e.g. 2000000">
+            </div>
+            <div class="form-group">
+              <label>Expected Guest Count</label>
+              <input type="number" class="form-control" id="guestCount" placeholder="e.g. 500">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Wedding Type</label>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+              <label style="flex:1; min-width:120px; padding:15px; border:2px solid #e0d4d8; border-radius:12px; cursor:pointer; text-align:center; transition:all 0.3s;" class="wedding-type-card">
+                <input type="radio" name="weddingType" value="simple" style="display:none;">
+                <div style="color:var(--secondary); margin-bottom:5px;"><svg width="36" height="36" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ic-flower"/></svg></div>
+                <div style="font-weight:600; font-size:0.9rem;">Simple</div>
+              </label>
+              <label style="flex:1; min-width:120px; padding:15px; border:2px solid #e0d4d8; border-radius:12px; cursor:pointer; text-align:center; transition:all 0.3s;" class="wedding-type-card">
+                <input type="radio" name="weddingType" value="medium" checked style="display:none;">
+                <div style="color:var(--primary); margin-bottom:5px;"><svg width="36" height="36" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ic-gem"/></svg></div>
+                <div style="font-weight:600; font-size:0.9rem;">Medium</div>
+              </label>
+              <label style="flex:1; min-width:120px; padding:15px; border:2px solid #e0d4d8; border-radius:12px; cursor:pointer; text-align:center; transition:all 0.3s;" class="wedding-type-card">
+                <input type="radio" name="weddingType" value="grand" style="display:none;">
+                <div style="color:var(--danger); margin-bottom:5px;"><svg width="36" height="36" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ic-star"/></svg></div>
+                <div style="font-weight:600; font-size:0.9rem;">Grand</div>
+              </label>
+            </div>
+          </div>
+
+          <div id="cityEstimate" class="card" style="background:var(--accent); border:none; margin-top:15px; padding:20px;"></div>
+
+          <div style="text-align:right; margin-top:25px;">
+            <button class="btn btn-primary" onclick="goToStep(2)">Next: Budget Split →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Budget Allocation -->
+      <div class="step-content" id="step2">
+        <div class="card" style="max-width:900px; margin:0 auto;">
+          <div class="flex-between mb-2" style="flex-wrap:wrap; gap:10px;">
+            <h3>Category-wise Budget Allocation</h3>
+            <div style="font-size:0.85rem; color:var(--text-light);">
+              Total: <strong id="step2Total" style="color:var(--primary);"></strong>
+            </div>
+          </div>
+          <p class="text-muted mb-2" style="font-size:0.85rem;">Adjust amounts as needed. Percentages auto-calculate.</p>
+          <div class="allocation-grid" id="allocationGrid"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:25px; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goToStep(3)">Next: Detailed Items →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Detailed Budget -->
+      <div class="step-content" id="step3">
+        <div class="card" style="max-width:900px; margin:0 auto;">
+          <h3 class="mb-2">Detailed Budget Breakdown</h3>
+          <p class="text-muted mb-2" style="font-size:0.85rem;">Click on a category to expand sub-items. Enter actual amounts.</p>
+          <div id="detailedBudget"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:25px; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+            <button class="btn btn-primary" onclick="goToStep(4)">Next: Tracker & Summary →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Tracker & Summary -->
+      <div class="step-content" id="step4">
+        <div style="max-width:1000px; margin:0 auto;">
+
+          <!-- Summary Cards -->
+          <div class="summary-cards" id="summaryCards">
+            <div class="summary-card total">
+              <div class="label">Total Budget</div>
+              <div class="value" id="sumTotal">Rs. 0</div>
+            </div>
+            <div class="summary-card spent">
+              <div class="label">Total Spent</div>
+              <div class="value" id="sumSpent">Rs. 0</div>
+            </div>
+            <div class="summary-card remaining">
+              <div class="label">Remaining</div>
+              <div class="value" id="sumRemaining">Rs. 0</div>
+            </div>
+          </div>
+
+          <!-- Progress Bars -->
+          <div class="card mb-3">
+            <h3 class="mb-2">Budget Progress by Category</h3>
+            <div id="progressBars"></div>
+          </div>
+
+          <!-- Add Expense Button -->
+          <div class="card mb-3">
+            <div class="flex-between mb-2" style="flex-wrap:wrap; gap:10px;">
+              <h3>Expenses</h3>
+              <button class="btn btn-primary btn-sm" onclick="openExpenseModal()">+ Add Expense</button>
+            </div>
+            <div id="expensesList" style="max-height:400px; overflow-y:auto;"></div>
+          </div>
+
+          <!-- Pie Chart -->
+          <div class="card mb-3">
+            <h3 class="text-center mb-2">Budget Breakdown</h3>
+            <div class="pie-chart-container">
+              <div class="pie-chart" id="pieChart"></div>
+              <div class="pie-legend" id="pieLegend"></div>
+            </div>
+          </div>
+
+          <!-- Guest Optimizer -->
+          <div class="card mb-3">
+            <h3 class="mb-2">Guest Count Optimizer</h3>
+            <div id="guestOptimizer"></div>
+          </div>
+
+          <!-- Installment Plan -->
+          <div class="card mb-3">
+            <h3 class="mb-2">Monthly Savings / Installment Plan</h3>
+            <div id="installmentPlan"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="card" style="text-align:center;">
+            <h3 class="mb-2">Share & Save</h3>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="window.print()"><svg width="18" height="18" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-right:6px;"><use href="#ic-print"/></svg> Print / PDF</button>
+              <button class="whatsapp-btn" onclick="shareWhatsApp()"><svg width="18" height="18" style="display:inline-block;vertical-align:middle;fill:currentColor;margin-right:6px;"><use href="#ic-whatsapp"/></svg> WhatsApp Share</button>
+              <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset entire budget?')){localStorage.clear();location.reload();}"><svg width="16" height="16" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-right:4px;"><use href="#ic-reset"/></svg> Reset All</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-start; margin-top:25px;">
+            <button class="btn btn-secondary" onclick="goToStep(3)">← Back to Details</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Expense Modal -->
+  <div class="modal-overlay" id="expenseModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeExpenseModal()">&times;</button>
+      <h2>Add Expense</h2>
+      <div class="form-group">
+        <label>Category</label>
+        <select class="form-control" id="expCategory"></select>
+      </div>
+      <div class="form-group">
+        <label>Sub Item</label>
+        <select class="form-control" id="expSubItem"></select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Amount (PKR)</label>
+          <input type="number" class="form-control" id="expAmount" placeholder="e.g. 50000">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" class="form-control" id="expDate">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Note (optional)</label>
+        <input type="text" class="form-control" id="expNote" placeholder="e.g. Advance payment">
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="saveExpense()">Save Expense</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <h3>Shaadi Budget Planner</h3>
+    <p>Developer: Gohar Zaib Gill | Version 1.0 | July 2026</p>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    let budgetData = {
+      name: '', side: 'bride', city: 'Faisalabad', date: '',
+      totalBudget: 0, guestCount: 0, weddingType: 'medium',
+      allocations: {}, subItems: {}, expenses: []
+    };
+
+    function loadData() {
+      const saved = localStorage.getItem('shaadi_budget_data');
+      if (saved) {
+        try { budgetData = JSON.parse(saved); } catch(e) {}
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem('shaadi_budget_data', JSON.stringify(budgetData));
+    }
+
+    function goToStep(step) {
+      document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.step-indicator').forEach(el => {
+        const s = parseInt(el.dataset.step);
+        el.classList.remove('active', 'completed');
+        if (s === step) el.classList.add('active');
+        else if (s < step) el.classList.add('completed');
+      });
+      document.getElementById('step' + step).classList.add('active');
+      if (step === 2) renderAllocations();
+      if (step === 3) renderDetailedBudget();
+      if (step === 4) renderSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Wedding type card selection
+    document.querySelectorAll('.wedding-type-card').forEach(card => {
+      card.addEventListener('click', function() {
+        document.querySelectorAll('.wedding-type-card').forEach(c => {
+          c.style.borderColor = '#e0d4d8';
+          c.style.background = 'transparent';
+        });
+        this.style.borderColor = 'var(--primary)';
+        this.style.background = 'var(--accent)';
+        this.querySelector('input').checked = true;
+        budgetData.weddingType = this.querySelector('input').value;
+        saveData();
+        updateCityEstimate();
+      });
+    });
+
+    function initWeddingTypeCards() {
+      document.querySelectorAll('.wedding-type-card').forEach(card => {
+        const input = card.querySelector('input');
+        if (input.value === budgetData.weddingType) {
+          card.style.borderColor = 'var(--primary)';
+          card.style.background = 'var(--accent)';
+          input.checked = true;
+        }
+      });
+    }
+
+    // Basic info change listeners
+    ['userName', 'userSide', 'userCity', 'weddingDate', 'totalBudget', 'guestCount'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function() {
+        budgetData.name = document.getElementById('userName').value;
+        budgetData.side = document.getElementById('userSide').value;
+        budgetData.city = document.getElementById('userCity').value;
+        budgetData.date = document.getElementById('weddingDate').value;
+        budgetData.totalBudget = parseFloat(document.getElementById('totalBudget').value) || 0;
+        budgetData.guestCount = parseInt(document.getElementById('guestCount').value) || 0;
+        budgetData.weddingType = document.querySelector('input[name="weddingType"]:checked')?.value || 'medium';
+        saveData();
+        updateCityEstimate();
+      });
+    });
+
+    function updateCityEstimate() {
+      const city = budgetData.city;
+      const type = budgetData.weddingType;
+      const cityData = CITIES[city];
+      const container = document.getElementById('cityEstimate');
+      if (!cityData) { container.innerHTML = ''; return; }
+      const avg = cityData.averageWedding;
+      container.innerHTML = `
+        <strong style="color:var(--primary);">${icon('location', 18)} ${city} — ${type.charAt(0).toUpperCase() + type.slice(1)} Wedding Estimate</strong><br>
+        <span style="font-size:0.85rem; color:var(--text-light);">
+          Average: ${formatPKR(avg.min)} — ${formatPKR(avg.max)} | 
+          Per head: ${formatPKR(cityData.venuePerHead.min)}-${formatPKR(cityData.venuePerHead.max)} (venue) | 
+          ${formatPKR(cityData.cateringPerHead.min)}-${formatPKR(cityData.cateringPerHead.max)} (food)
+        </span>
+        ${budgetData.guestCount > 0 ? `<br><span style="font-size:0.85rem;">Estimated catering for ${budgetData.guestCount} guests: ${formatPKR(budgetData.guestCount * cityData.cateringPerHead.min)} — ${formatPKR(budgetData.guestCount * cityData.cateringPerHead.max)}</span>` : ''}
+      `;
+    }
+
+    // STEP 2: Allocations
+    function renderAllocations() {
+      const grid = document.getElementById('allocationGrid');
+      const total = budgetData.totalBudget;
+      document.getElementById('step2Total').textContent = formatPKR(total);
+
+      if (total <= 0) {
+        grid.innerHTML = '<p class="text-muted">Please set your total budget in Step 1 first.</p>';
+        return;
+      }
+
+      if (!budgetData.allocations || Object.keys(budgetData.allocations).length === 0) {
+        budgetData.allocations = calculateBudgetAllocation(total, budgetData.weddingType);
+        saveData();
+      }
+
+      grid.innerHTML = BUDGET_CATEGORIES.map(cat => {
+        const allocated = budgetData.allocations[cat.id] || 0;
+        const percent = Math.round(allocated / total * 100);
+        const catPercent = cat.percent[budgetData.weddingType] || cat.percent.medium;
+        return `
+          <div class="allocation-item">
+            <div class="allocation-header">
+              <div class="cat-info">
+                <span class="cat-icon">${icon(cat.icon, 24)}</span>
+                <span class="cat-name">${cat.name}</span>
+              </div>
+              <span class="cat-percent">${catPercent}%</span>
+            </div>
+            <div class="allocation-amount">${formatPKR(allocated)}</div>
+            <div class="allocation-input">
+              <input type="number" value="${allocated}" 
+                oninput="updateAllocation('${cat.id}', this.value, ${total})" 
+                placeholder="Amount in PKR">
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateAllocation(catId, value, total) {
+      budgetData.allocations[catId] = parseFloat(value) || 0;
+      saveData();
+      const item = event.target.closest('.allocation-item');
+      if (item) {
+        const amt = item.querySelector('.allocation-amount');
+        const pct = item.querySelector('.cat-percent');
+        const val = parseFloat(value) || 0;
+        amt.textContent = formatPKR(val);
+        pct.textContent = total > 0 ? Math.round(val / total * 100) + '%' : '0%';
+      }
+    }
+
+    // STEP 3: Detailed Budget
+    function renderDetailedBudget() {
+      const container = document.getElementById('detailedBudget');
+      container.innerHTML = BUDGET_CATEGORIES.map(cat => {
+        const allocated = budgetData.allocations[cat.id] || 0;
+        const isOpen = budgetData['expanded_' + cat.id];
+        return `
+          <div style="margin-bottom:12px;">
+            <div class="flex-between" style="padding:15px; background:var(--accent); border-radius:var(--radius); cursor:pointer;" 
+              onclick="toggleSubItems('${cat.id}')">
+              <div class="flex gap-1">
+                <span>${icon(cat.icon, 20)}</span>
+                <strong>${cat.name}</strong>
+              </div>
+              <div class="flex gap-1">
+                <span style="font-weight:600; color:var(--primary);">${formatPKR(allocated)}</span>
+                <span>${isOpen ? '▲' : '▼'}</span>
+              </div>
+            </div>
+            <div class="sub-items-container ${isOpen ? 'open' : ''}" id="sub_${cat.id}">
+              ${cat.subItems.map(sub => {
+                const val = (budgetData.subItems && budgetData.subItems[sub.id]) || 0;
+                return `
+                  <div class="sub-item">
+                    <div class="sub-info">
+                      <span>${icon(sub.icon, 16)}</span>
+                      <span>${sub.name}</span>
+                    </div>
+                    <input type="number" value="${val || ''}" placeholder="Rs."
+                      oninput="updateSubItem('${sub.id}', this.value, '${cat.id}')">
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSubItems(catId) {
+      budgetData['expanded_' + catId] = !budgetData['expanded_' + catId];
+      const el = document.getElementById('sub_' + catId);
+      el.classList.toggle('open');
+      renderDetailedBudget();
+    }
+
+    function updateSubItem(subId, value, catId) {
+      if (!budgetData.subItems) budgetData.subItems = {};
+      budgetData.subItems[subId] = parseFloat(value) || 0;
+      saveData();
+    }
+
+    // STEP 4: Summary
+    function renderSummary() {
+      const total = budgetData.totalBudget;
+      const spent = (budgetData.expenses || []).reduce((s, e) => s + e.amount, 0);
+      const remaining = total - spent;
+
+      document.getElementById('sumTotal').textContent = formatPKR(total);
+      document.getElementById('sumSpent').textContent = formatPKR(spent);
+
+      const remEl = document.getElementById('sumRemaining');
+      remEl.textContent = formatPKR(remaining);
+      remEl.style.color = remaining < 0 ? 'var(--danger)' : 'var(--success)';
+
+      renderProgressBars(spent);
+      renderExpensesList();
+      renderPieChart(spent);
+      renderGuestOptimizer();
+      renderInstallmentPlan();
+    }
+
+    function renderProgressBars(totalSpent) {
+      const container = document.getElementById('progressBars');
+      const total = budgetData.totalBudget;
+
+      container.innerHTML = BUDGET_CATEGORIES.map(cat => {
+        const allocated = budgetData.allocations[cat.id] || 0;
+        const catSpent = (budgetData.expenses || [])
+          .filter(e => e.category === cat.id)
+          .reduce((s, e) => s + e.amount, 0);
+        const pct = allocated > 0 ? Math.min(Math.round(catSpent / allocated * 100), 100) : 0;
+        const overBudget = catSpent > allocated && allocated > 0;
+
+        return `
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span class="cat-name">${icon(cat.icon, 16)} ${cat.name}</span>
+              <span class="amounts">${formatPKR(catSpent)} / ${formatPKR(allocated)}</span>
+            </div>
+            <div class="progress-bar-outer">
+              <div class="progress-bar-inner ${overBudget ? 'over-budget' : ''}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExpensesList() {
+      const container = document.getElementById('expensesList');
+      const expenses = budgetData.expenses || [];
+
+      if (expenses.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="icon" style="color:var(--primary);"><svg width="48" height="48" style="display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ic-clipboard"/></svg></div><h3>No expenses yet</h3><p>Click "Add Expense" to start tracking</p></div>';
+        return;
+      }
+
+      container.innerHTML = expenses.map((exp, i) => {
+        const cat = BUDGET_CATEGORIES.find(c => c.id === exp.category);
+        const sub = cat ? cat.subItems.find(s => s.id === exp.subItem) : null;
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f0e8ec;">
+            <div>
+              <strong style="font-size:0.9rem;">${cat ? icon(cat.icon, 16) : icon('gift', 16)} ${sub ? sub.name : exp.subItem}</strong>
+              <div style="font-size:0.8rem; color:var(--text-light);">${exp.date || 'No date'}${exp.note ? ' — ' + exp.note : ''}</div>
+            </div>
+            <div class="flex gap-1">
+              <span style="font-weight:700; color:var(--primary);">${formatPKR(exp.amount)}</span>
+              <button onclick="deleteExpense(${i})" style="background:none; border:none; cursor:pointer; color:var(--danger); font-size:1.1rem;" title="Delete">×</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteExpense(index) {
+      if (!confirm('Delete this expense?')) return;
+      budgetData.expenses.splice(index, 1);
+      saveData();
+      renderSummary();
+    }
+
+    // Expense Modal
+    function openExpenseModal() {
+      const catSelect = document.getElementById('expCategory');
+      catSelect.innerHTML = BUDGET_CATEGORIES.map(cat =>
+        `<option value="${cat.id}">${cat.name}</option>`
+      ).join('');
+      updateSubItemOptions();
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('expNote').value = '';
+      document.getElementById('expenseModal').classList.add('visible');
+    }
+
+    function closeExpenseModal() {
+      document.getElementById('expenseModal').classList.remove('visible');
+    }
+
+    document.getElementById('expCategory').addEventListener('change', updateSubItemOptions);
+
+    function updateSubItemOptions() {
+      const catId = document.getElementById('expCategory').value;
+      const cat = BUDGET_CATEGORIES.find(c => c.id === catId);
+      const subSelect = document.getElementById('expSubItem');
+      if (cat) {
+        subSelect.innerHTML = cat.subItems.map(s =>
+          `<option value="${s.id}">${s.name}</option>`
+        ).join('');
+      }
+    }
+
+    function saveExpense() {
+      const amount = parseFloat(document.getElementById('expAmount').value);
+      if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+      budgetData.expenses.push({
+        category: document.getElementById('expCategory').value,
+        subItem: document.getElementById('expSubItem').value,
+        amount: amount,
+        date: document.getElementById('expDate').value,
+        note: document.getElementById('expNote').value
+      });
+      saveData();
+      closeExpenseModal();
+      renderSummary();
+    }
+
+    // Pie Chart
+    function renderPieChart() {
+      const chart = document.getElementById('pieChart');
+      const legend = document.getElementById('pieLegend');
+      const total = budgetData.totalBudget;
+      if (total <= 0) { chart.innerHTML = '<p class="text-center" style="padding-top:80px;">No budget set</p>'; legend.innerHTML = ''; return; }
+
+      let gradientParts = [];
+      let cumulativePercent = 0;
+      let legendHtml = '';
+
+      BUDGET_CATEGORIES.forEach((cat, i) => {
+        const allocated = budgetData.allocations[cat.id] || 0;
+        const pct = (allocated / total) * 100;
+        const startDeg = cumulativePercent * 3.6;
+        cumulativePercent += pct;
+        const endDeg = cumulativePercent * 3.6;
+        const color = COLORS[i % COLORS.length];
+        gradientParts.push(`${color} ${startDeg}deg ${endDeg}deg`);
+        legendHtml += `<div class="legend-item">
+          <span class="legend-color" style="background:${color}"></span>
+          <span>${icon(cat.icon, 16)} ${cat.name.split('/')[0].trim()}</span>
+          <span class="percent">${Math.round(pct)}%</span>
+        </div>`;
+      });
+
+      chart.style.background = `conic-gradient(${gradientParts.join(', ')})`;
+      chart.innerHTML = `<div style="position:absolute;top:25%;left:25%;width:50%;height:50%;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+        <div style="font-size:0.7rem;color:var(--text-light);">Total</div>
+        <div style="font-weight:700;color:var(--primary);font-size:0.9rem;">${formatPKR(total)}</div>
+      </div>`;
+      legend.innerHTML = legendHtml;
+    }
+
+    // Guest Optimizer
+    function renderGuestOptimizer() {
+      const container = document.getElementById('guestOptimizer');
+      if (!budgetData.totalBudget || !budgetData.city) {
+        container.innerHTML = '<p class="text-muted">Set budget and city in Step 1 to see guest optimization.</p>';
+        return;
+      }
+      const opt = getGuestOptimizer(budgetData.totalBudget, budgetData.city, budgetData.weddingType);
+      const current = budgetData.guestCount;
+      container.innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px;">
+          <div style="text-align:center; padding:15px; background:var(--accent); border-radius:10px;">
+            <div style="font-size:0.8rem; color:var(--text-light);">Your Guests</div>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--primary);">${current}</div>
+          </div>
+          <div style="text-align:center; padding:15px; background:var(--accent); border-radius:10px;">
+            <div style="font-size:0.8rem; color:var(--text-light);">Max Afford (avg rate)</div>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--info);">${opt.maxGuests}</div>
+          </div>
+          <div style="text-align:center; padding:15px; background:var(--accent); border-radius:10px;">
+            <div style="font-size:0.8rem; color:var(--text-light);">Suggested (premium rate)</div>
+            <div style="font-size:1.5rem; font-weight:700; color:var(--success);">${opt.suggestedGuests}</div>
+          </div>
+        </div>
+        ${current > opt.maxGuests ? '<p style="color:var(--danger); margin-top:15px; font-weight:600;">Guest count exceeds budget capacity. Consider reducing guests or increasing budget.</p>' : ''}
+        ${current > opt.suggestedGuests && current <= opt.maxGuests ? '<p style="color:var(--warning); margin-top:15px; font-weight:600;">You can manage with budget rates. Consider negotiating with caterer for better per-head pricing.</p>' : ''}
+      `;
+    }
+
+    // Installment Plan
+    function renderInstallmentPlan() {
+      const container = document.getElementById('installmentPlan');
+      const total = budgetData.totalBudget;
+      if (!total) { container.innerHTML = '<p class="text-muted">Set your total budget in Step 1.</p>'; return; }
+      const plan = generateInstallmentPlan(total, 12);
+      container.innerHTML = `
+        <p class="text-muted mb-2" style="font-size:0.85rem;">Save ${formatPKR(plan[0].amount)}/month for 12 months to reach your budget goal.</p>
+        <div style="overflow-x:auto;">
+          <table class="installment-table">
+            <thead><tr><th>Month</th><th>Monthly Saving</th><th>Total Saved</th></tr></thead>
+            <tbody>
+              ${plan.map(p => `<tr><td>Month ${p.month}</td><td>${formatPKR(p.amount)}</td><td>${formatPKR(p.cumulative)}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // WhatsApp Share
+    function shareWhatsApp() {
+      const total = budgetData.totalBudget;
+      const spent = (budgetData.expenses || []).reduce((s, e) => s + e.amount, 0);
+      let msg = `*Shaadi Budget Summary*\n`;
+      msg += `━━━━━━━━━━━━━\n`;
+      msg += `Name: ${budgetData.name || 'Not set'}\n`;
+      msg += `City: ${budgetData.city}\n`;
+      msg += `Type: ${budgetData.weddingType}\n`;
+      msg += `Guests: ${budgetData.guestCount}\n\n`;
+      msg += `*Budget Breakdown:*\n`;
+      BUDGET_CATEGORIES.forEach(cat => {
+        const alloc = budgetData.allocations[cat.id] || 0;
+        const catSpent = (budgetData.expenses || []).filter(e => e.category === cat.id).reduce((s, e) => s + e.amount, 0);
+        msg += `${cat.name.split('/')[0].trim()}: ${formatPKR(alloc)} (spent: ${formatPKR(catSpent)})\n`;
+      });
+      msg += `\n━━━━━━━━━━━━━\n`;
+      msg += `*Total Budget: ${formatPKR(total)}*\n`;
+      msg += `*Total Spent: ${formatPKR(spent)}*\n`;
+      msg += `*Remaining: ${formatPKR(total - spent)}*\n\n`;
+      msg += `_Shaadi Budget Planner — Pakistan Ka #1 Wedding Budget Tool_`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Initialize
+    loadData();
+    document.getElementById('userName').value = budgetData.name || '';
+    document.getElementById('userSide').value = budgetData.side || 'bride';
+    document.getElementById('userCity').value = budgetData.city || 'Faisalabad';
+    document.getElementById('weddingDate').value = budgetData.date || '';
+    document.getElementById('totalBudget').value = budgetData.totalBudget || '';
+    document.getElementById('guestCount').value = budgetData.guestCount || '';
+    initWeddingTypeCards();
+    updateCityEstimate();
+  </script>
+
+</body>
+</html>
